@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: sentinel-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sentinel}
+    username: ${DATABASE_USERNAME:sentinel}
+    password: ${DATABASE_PASSWORD:sentinel}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    time-zone: UTC
+
+server:
+  port: 8080
