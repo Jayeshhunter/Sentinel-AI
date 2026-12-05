@@ -10,11 +10,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.sentinelai</groupId>
-    <artifactId>sentinel-api</artifactId>
+    <groupId>com.incidentlens</groupId>
+    <artifactId>incidentlens-api</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>Sentinel AI API</name>
-    <description>API monitoring and incident investigation platform</description>
+    <name>IncidentLens API</name>
+    <description>Incident investigation platform API</description>
 
     <properties>
         <java.version>21</java.version>
@@ -45,6 +45,9 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.incidentlens.ApiApplication</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>

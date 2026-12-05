@@ -12,6 +12,9 @@ Frontend/node_modules/
 Frontend/dist/
 Frontend/.vite/
 Frontend/tsconfig.tsbuildinfo
+Agent/.venv/
+Agent/__pycache__/
+Agent/*.py[cod]
 
 # IDE / OS
 .idea/

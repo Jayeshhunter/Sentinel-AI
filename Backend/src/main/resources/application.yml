@@ -1,13 +1,13 @@
 spring:
   application:
-    name: sentinel-api
+    name: incidentlens-api
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/sentinel}
-    username: ${DATABASE_USERNAME:sentinel}
-    password: ${DATABASE_PASSWORD:sentinel}
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     open-in-view: false
   jackson:
     time-zone: UTC

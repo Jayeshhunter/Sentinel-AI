@@ -1,19 +1,29 @@
 services:
-  postgres:
-    image: postgres:17-alpine
+  api:
+    build:
+      context: ./Backend
     environment:
-      POSTGRES_DB: sentinel
-      POSTGRES_USER: sentinel
-      POSTGRES_PASSWORD: sentinel
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:?Set DATABASE_USERNAME in .env}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+      AGENT_SERVICE_URL: http://agent:8000
     ports:
-      - "5432:5432"
-    volumes:
-      - sentinel-postgres-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinel"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      - "8080:8080"
+    depends_on:
+      - agent
 
-volumes:
-  sentinel-postgres-data:
+  dashboard:
+    build:
+      context: ./Frontend
+    environment:
+      API_PROXY_TARGET: http://api:8080
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+  agent:
+    build:
+      context: ./Agent
+    expose:
+      - "8000"
